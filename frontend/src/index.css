@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --brand-primary: #0b4f3c;
+  --brand-secondary: #1a211d;
+  --brand-surface: #f5f6f3;
+  --brand-on-secondary: #ffffff;
+  --brand-secondary-text: #69716c;
+
+  --background: #ffffff;
+  --foreground: #171b18;
+  --card: #ffffff;
+  --card-foreground: #171b18;
+  --popover: #ffffff;
+  --popover-foreground: #171b18;
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: var(--brand-on-secondary);
+  --muted: #eef0ed;
+  --muted-foreground: #69716c;
+  --accent: #e8f1ed;
+  --accent-foreground: #0b4f3c;
+  --destructive: #d92d20;
+  --border: #e1e4e1;
+  --input: #cfd4d0;
+  --ring: var(--brand-primary);
+  --rating: #e59b16;
+  --chart-1: var(--brand-primary);
+  --chart-2: #568271;
+  --chart-3: #f79009;
+  --chart-4: #7a5af8;
+  --chart-5: #f04438;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #596259;
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: var(--brand-secondary);
+  --sidebar-accent: #f0f2ee;
+  --sidebar-accent-foreground: #171b17;
+  --sidebar-border: #e2e6df;
+  --sidebar-ring: var(--brand-primary);
+
+  --app-page: #ffffff;
+  --app-surface: #ffffff;
+  --app-surface-muted: #f1f3ef;
+  --app-border: #e2e6df;
+  --app-divider: #e8ebe6;
+  --app-card-border: #e2e6df;
+  --app-text: #171b17;
+  --app-muted: #667066;
+  --app-subtle: #919a8f;
+  --app-success-bg: #ecfdf3;
+  --app-success-border: #abefc6;
+  --app-success-text: #067647;
+  --app-warning-bg: #fffaeb;
+  --app-warning-border: #fedf89;
+  --app-warning-text: #b54708;
+  --app-error-bg: #fef3f2;
+  --app-error-border: #fecdca;
+  --app-error-text: #b42318;
+  --app-info-bg: #eef6ff;
+  --app-info-border: #bfdbfe;
+  --app-info-text: #1d4ed8;
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-on-secondary: var(--brand-on-secondary);
+  --color-brand-secondary-text: var(--brand-secondary-text);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-rating: var(--rating);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-app-page: var(--app-page);
+  --color-app-surface: var(--app-surface);
+  --color-app-surface-muted: var(--app-surface-muted);
+  --color-app-border: var(--app-border);
+  --color-app-divider: var(--app-divider);
+  --color-app-card-border: var(--app-card-border);
+  --color-app-text: var(--app-text);
+  --color-app-muted: var(--app-muted);
+  --color-app-subtle: var(--app-subtle);
+  --color-app-success-bg: var(--app-success-bg);
+  --color-app-success-border: var(--app-success-border);
+  --color-app-success-text: var(--app-success-text);
+  --color-app-warning-bg: var(--app-warning-bg);
+  --color-app-warning-border: var(--app-warning-border);
+  --color-app-warning-text: var(--app-warning-text);
+  --color-app-error-bg: var(--app-error-bg);
+  --color-app-error-border: var(--app-error-border);
+  --color-app-error-text: var(--app-error-text);
+  --color-app-info-bg: var(--app-info-bg);
+  --color-app-info-border: var(--app-info-border);
+  --color-app-info-text: var(--app-info-text);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rich-text-editor-content:empty::before {
+    color: var(--app-muted);
+    content: attr(data-placeholder);
+    pointer-events: none;
+  }
+}
